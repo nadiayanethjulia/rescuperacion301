@@ -1,32 +1,42 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}"Restaurante 301".{% endblock %}</title>
+    <title>{% block title %}Restaurante 301{% endblock %}</title>
+    
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+    
+    
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    
+    
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
 </head>
 <body>
     <header>
-        <h1>"Restaurante 301".</h1>
-           <nav>
-              <a href="{% url 'inicio' %}" class="{% if request.path == '/' %}activo{% endif %}">Inicio</a>
-              <a href="{% url 'lista_platos' %}" class="{% if '/platos/' in request.path %}activo{% endif %}">Platos</a>
-              <a href="{% url 'lista_categorias' %}" class="{% if '/categorias/' in request.path %}activo{% endif %}">Categorías</a>
-              <a href="{% url 'lista_clientes' %}" class="{% if '/clientes/' in request.path %}activo{% endif %}">Clientes</a>
-              {% if user.is_authenticated %}
+        <h1>Restaurante 301</h1>
+        <nav>
+            <a href="{% url 'inicio' %}" class="{% if request.path == '/' %}activo{% endif %}">Inicio</a>
+            <a href="{% url 'lista_platos' %}" class="{% if '/platos/' in request.path %}activo{% endif %}">Platos</a>
+            <a href="{% url 'lista_categorias' %}" class="{% if '/categorias/' in request.path %}activo{% endif %}">Categorías</a>
+            <a href="{% url 'lista_clientes' %}" class="{% if '/clientes/' in request.path %}activo{% endif %}">Clientes</a>
+            
+            {% if user.is_authenticated %}
                 <a href="{% url 'dashboard' %}" class="{% if '/dashboard/' in request.path %}activo{% endif %}">Dashboard</a>
                 <span style="color:#B22222; font-weight:bold;">👤 {{ user.username }}</span>
                 <form action="{% url 'logout' %}" method="post" style="display:inline;">
-                  {% csrf_token %}
-                  <button type="submit" class="btn btn-danger" style="margin-left:10px;">Cerrar sesión</button>
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" style="margin-left:10px;">Cerrar sesión</button>
                 </form>
-              {% else %}
-                  <a href="{% url 'login' %}">Iniciar sesión</a>
-              {% endif %}
-            </nav>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </nav>
     </header>
 
     <div class="container">
