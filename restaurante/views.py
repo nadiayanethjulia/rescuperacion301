@@ -1,10 +1,10 @@
-from django.shortcuts import render
-from .models import Plato
+from django.shortcuts import render 
+from .models import Plato, Bebida 
 
-# Create your views here.
+def lista_platos(request): 
+     platos = Plato.objects.all() 
+ return render(request, 'lista_platos.html', {'platos': platos}) 
 
-def lista_platos(request):
-    # Obtenemos todos los platos de la base de datos
-    platos = Plato.objects.all()
-    # Renderizamos la plantilla pasando el contexto
-    return render(request, 'lista_platos.html', {'platos': platos})
+def lista_bebidas(request): 
+     bebidas = Bebida.objects.all() 
+ return render(request, 'lista_bebidas.html', {'bebidas': bebidas}) 
